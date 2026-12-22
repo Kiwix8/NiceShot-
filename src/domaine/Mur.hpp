@@ -17,6 +17,7 @@ public:
     Mur(Coordonnees p_debut, Coordonnees p_fin);
     Coordonnees pointeLePlusProche(Coordonnees p_point) const;
     Coordonnees normaleVers(const Coordonnees& p_point) const;
+    bool estTouchePar(const Balle& p_balle) const;
     void resoudreCollision(Balle p_balle) const;
 
     // GETTERS

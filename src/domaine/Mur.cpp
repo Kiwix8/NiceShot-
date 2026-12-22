@@ -22,6 +22,34 @@ Coordonnees Mur::pointeLePlusProche(Coordonnees p_point) const {
     return m_debut + ab * t;
 }
 
+Coordonnees Mur::normaleVers(const Coordonnees &p_point) const {
+    Coordonnees verslePoint = p_point - pointeLePlusProche(p_point);
+
+    if (verslePoint.norme() > 0.0f)
+        return verslePoint.normalise();
+
+    Coordonnees ab = m_fin - m_debut;
+    return Coordonnees(-ab.getY(), ab.getX()).normalise();
+}
+
+bool Mur::estTouchePar(const Balle &p_balle) const {
+    Coordonnees centre = p_balle.getPosition();
+    float distance = (centre - pointeLePlusProche(centre)).norme();
+    return distance < p_balle.getRayon();
+}
+
+void Mur::resoudreCollision(Balle p_balle) const {
+    if (!estTouchePar(p_balle))
+        return;
+
+    Coordonnees centre = p_balle.getPosition();
+    Coordonnees proche = pointeLePlusProche(centre);
+    Coordonnees normale = normaleVers(centre);
+
+    p_balle.setPosition(proche + normale * p_balle.getRayon());
+    p_balle.rebondir(normale);
+}
+
 
 // GETTERS
 Coordonnees Mur::getDebut() const {

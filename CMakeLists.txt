@@ -12,4 +12,6 @@ add_executable(golfie main.cpp
         src/domaine/Trou.hpp
         src/domaine/Mur.cpp
         src/domaine/Mur.hpp
+        src/domaine/Parcours.cpp
+        src/domaine/Parcours.hpp
 )
